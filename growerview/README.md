@@ -1,7 +1,9 @@
 # GrOverview
 
-Plants, spaces and live readings. Journaling, room layouts and device controls in Home Assistant, installed through its Add-on Store.
+GrOverview is a Home Assistant application for plant records, measured rooms, linked sensors and equipment workflows. Its connector runs inside Home Assistant; the UI runs through authenticated add-on ingress. The installation does not require HACS or a separate Node-RED runtime for the application's own journal, monitoring or native dosing workflow.
 
-[![Open GrOverview in Home Assistant](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=572737a2_growerview&repository_url=https%3A%2F%2Fgithub.com%2Fmikeybatoz%2FGrOverview)
+## Development capability snapshot
 
-Experimental development build. Open Web UI to install the bundled Home Assistant connector. No HACS required. Existing records remain in Home Assistant; see DOCS.md for backup and migration details.
+The current source and owner's deployed build are **0.21.2-beta.12**. The public Home Assistant installer still serves **0.21.2-beta.5**, so features added after beta.5 are not available from that installer until the beta.12 image and public repository metadata are published.
+
+See [the feature guide](DOCS.md), [release changes](CHANGELOG.md), [public installer](https://github.com/mikeybatoz/GrOverview) and private [release status](../RELEASE-STATUS.md). Hardware features depend on the Home Assistant integration, adapter and model they use. Camera vision requires a configured image-capable service; photo observations do not establish a diagnosis.

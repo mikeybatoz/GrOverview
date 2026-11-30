@@ -48,6 +48,46 @@ The connector retains the `grow_journal` domain and storage paths. Records stay 
 
 On a fresh installation the same action removes the newly installed connector and restores the previous configuration, while retaining journal records. GrOverview keeps the existing `grow_journal` integration domain and `growerview` install slug so the name change does not create duplicate devices or storage.
 
+## Plant journal and camera review
+
+The journal keeps permanent plant records, clone relationships, lifecycle and stage history, shared care events, photographs, measurements and archive reasons. Use **Journal workspace** to record a shared task once for selected plants or a bed. Plant cards link to room, planter and sensor history. Voice dictation uses the browser microphone and requires an HTTPS Home Assistant session plus microphone permission.
+
+When cameras and the assessment service are configured, GrOverview can schedule snapshots about every eight hours and prioritize manually added images for review. Plant Sense can associate readable plant tags with a plant record, create per-plant crops, retain visual readings and propose dated assessments. Proposals are shown for review; results can be unavailable, ambiguous or wrong and are not diagnoses. Camera transport and a compatible image-capable worker are not bundled with the public beta.
+
+## Room model, phone mapping and light surveys
+
+Open **Room designer → 3D room model** for a rotatable model of saved rooms, beds, plants and equipment. Add known dimensions and mounting heights in the model settings. Climate trends require fresh, repeated readings; sensor locations, missing data and unknown dimensions remain explicit. This is a measured room reference, not a fluid simulation or a disease predictor.
+
+Choose **Map with phone** in the model, or **Map room with phone** in the Room designer's settings gear. Take a normal photo, choose a floor, ceiling or wall, confirm the measured reference dimensions, tap its four corners and then mark equipment. Enter the third coordinate separately, review every proposed position, and apply. The photo is mapped on one flat surface; perspective estimates do not measure hidden depth. Drafts survive reloads in that browser's local storage. Applied photos and layout history follow the selected journal storage.
+
+Use **Light calibration** to associate driver cards with available watt meters/outlets, record driver minimum and maximum readings, bring drivers online in sequence, note fixed non-dimming loads, and place boards in the room. Driver positions can be swapped or dragged on the layout. A nine-point canopy survey records each bed's existing light sensor at marked canopy positions; incomplete surveys remain incomplete. Lux-to-DLI depends on the saved conversion and photoperiod, so the result is an estimate unless measured by a suitable PAR/PPFD meter.
+
+## Stage conditions and power
+
+Grower View compares linked current readings to the selected room or plant stage's saved DLI, CO₂, VPD and other ranges. It shows which measured variables contribute to an adjustment suggestion and lets the user choose whether temperature or humidity is the adjustable input. Recommendations are comparisons against saved bounds; the page does not issue climate-control commands.
+
+The Power page lists available Home Assistant outlet readings and, for supported SonoffLAN devices, their native eWeLink schedules. Schedule edits use the existing integration/account and do not create a second Home Assistant scheduler. Unsupported countdown/loop timers are preserved read-only. Devices must be online for supported edits. Electrical readings, schedule fields and remote commands vary by integration/model.
+
+## Plant journal and camera review
+
+The journal keeps permanent plant records, clone relationships, lifecycle and stage history, shared care events, photographs, measurements and archive reasons. Use **Journal workspace** to record a shared task once for selected plants or a bed. Plant cards link to room, planter and sensor history. Voice dictation uses the browser microphone and requires an HTTPS Home Assistant session plus microphone permission.
+
+When cameras and the assessment service are configured, GrOverview can schedule snapshots about every eight hours and prioritize manually added images for review. Plant Sense can associate readable plant tags with a plant record, create per-plant crops, retain visual readings and propose dated assessments. Proposals are shown for review; results can be unavailable, ambiguous or wrong and are not diagnoses. Camera transport and a compatible image-capable worker are not bundled with the public beta.
+
+## Room model, phone mapping and light surveys
+
+Open **Room designer → 3D room model** for a rotatable model of saved rooms, beds, plants and equipment. Add known dimensions and mounting heights in the model settings. Climate trends require fresh, repeated readings; sensor locations, missing data and unknown dimensions remain explicit. This is a measured room reference, not a fluid simulation or a disease predictor.
+
+Choose **Map with phone** in the model, or **Map room with phone** in the Room designer's settings gear. Take a normal photo, choose a floor, ceiling or wall, confirm the measured reference dimensions, tap its four corners and then mark equipment. Enter the third coordinate separately, review every proposed position, and apply. The photo is mapped on one flat surface; perspective estimates do not measure hidden depth. Drafts survive reloads in that browser's local storage. Applied photos and layout history follow the selected journal storage.
+
+Use **Light calibration** to associate driver cards with available watt meters/outlets, record driver minimum and maximum readings, bring drivers online in sequence, note fixed non-dimming loads, and place boards in the room. Driver positions can be swapped or dragged on the layout. A nine-point canopy survey records each bed's existing light sensor at marked canopy positions; incomplete surveys remain incomplete. Lux-to-DLI depends on the saved conversion and photoperiod, so the result is an estimate unless measured by a suitable PAR/PPFD meter.
+
+## Stage conditions and power
+
+Grower View compares linked current readings to the selected room or plant stage's saved DLI, CO₂, VPD and other ranges. It shows which measured variables contribute to an adjustment suggestion and lets the user choose whether temperature or humidity is the adjustable input. Recommendations are comparisons against saved bounds; the page does not issue climate-control commands.
+
+The Power page lists available Home Assistant outlet readings and, for supported SonoffLAN devices, their native eWeLink schedules. Schedule edits use the existing integration/account and do not create a second Home Assistant scheduler. Unsupported countdown/loop timers are preserved read-only. Devices must be online for supported edits. Electrical readings, schedule fields and remote commands vary by integration/model.
+
 ## Device discovery
 
 Native AC Infinity discovery starts with the connector and repeats every minute. Recognized, fresh and connectable Bluetooth devices are added once; disabled profiles stay disabled. A Home Assistant Bluetooth adapter or active proxy is required. No separate AC Infinity cloud integration is needed for these supported native devices.
@@ -103,11 +143,13 @@ Camera/entity dialogs use the parent Home Assistant frontend when opened through
 
 Open **Menu → Options → Cloud & storage**. Choose **Connect Google Drive** or **Connect OneDrive**, complete the Home Assistant sign-in, then use **Refresh accounts** and **Verify selected account** to check the owner before enabling storage. Google Drive's first setup requires your own OAuth client credentials; follow the linked Home Assistant instructions. A connected Google Drive backup add-on is not, by itself, a GrOverview journal connection.
 
-Cloud storage holds journal records, photos and measurement history. Home Assistant retains current records, the newest 1,000 readings, a bounded photo cache and unsent changes. Uploads are verified before history and cached photos are removed locally. Sync runs every five minutes; an outage retains changes locally and retries. An empty installation can recover its library from the same account. Credentials, device control configuration and doser settings remain on Home Assistant and still need a Home Assistant backup.
+Google Drive or OneDrive cloud storage holds journal records, photos and measurement history. Home Assistant retains current records, the newest 1,000 readings, a bounded photo cache and unsent changes. Uploads are verified before history and cached photos are removed locally. Sync runs every five minutes; an outage retains changes locally and retries. An empty installation can recover its library from the same account. Credentials, device control configuration and doser settings remain on Home Assistant and still need a Home Assistant backup.
 
 GrOverview is **cloud-backed**, with its application and monitoring running in Home Assistant. Google Drive does not execute AI or Home Assistant. AI photo assessment is optional and requires a deliberately connected image-capable provider. No user's computer is discovered or enrolled as an AI worker automatically. Sensor/journal checks and saved camera snapshots continue if a chosen AI computer is asleep; queued assessments retry when it returns.
 
 For the optional Windows worker, background mode uses four CPU threads and no GPU by default. This leaves graphics memory available for the user's applications. Photos may take several minutes; the worker and Home Assistant allow a matching, bounded processing window. GPU mode is an explicit worker configuration choice. Image findings remain observations for review, not confirmed diagnoses or automatic dosing instructions.
+
+A separate Raspberry Pi local-vision prototype was evaluated on the owner's Pi 4 with 8 GB RAM. One saved-photo assessment took about 9 minutes 24 seconds and noted visible yellow tips, but did not reliably classify a plant issue. It has not been integrated into this add-on or verified against live camera streams, tag matching or scheduled camera assessments. Do not treat it as a supported Plant Sense provider or as a replacement for a configured image-capable service.
 
 ## Help
 

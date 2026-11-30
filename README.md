@@ -35,36 +35,39 @@ Installation needs Home Assistant OS with Supervisor, Core 2026.11 or newer, and
 
 Your existing journal, photos, sensor history, room/bed links, device settings, pump calibrations and saved recipes stay in place. Do not uninstall or create a new journal. App auto-updates still require the connector/restart step. Cloud journals retain their account/library; a fully offline backup requires downloading the cloud journal first. See [update and backup details](growerview/DOCS.md#updating-without-starting-over).
 
-## What is included
+## What the current development build can do
 
-| Area | What it does |
+This feature summary describes the current beta.12 development build. The installer above still downloads beta.5; features added after beta.5 will become installable after their image is published.
+
+| Area | Capabilities |
 | --- | --- |
-| Plant journal | Individual plant records, shared care events, photos, dates and planter history |
-| Room designer | Room and bed placement, equipment, positioned sensors and links back to the journal |
-| Measurements | Automatic recording of linked HA readings, charts, DLI calculations and saved stage comparisons |
-| Optional cloud storage | Google Drive or personal OneDrive stores journal records, photos and sensor history; Home Assistant keeps a working cache and unsent changes |
-| AC Infinity | Native Bluetooth discovery and supported controller profiles; requires an HA radio or active proxy |
-| ESPHome sensors | Link compatible Home Assistant entities to rooms, planters and sensor history |
-| Govee sensors and leak alerts | API-key-only setup through the separately installed Govee Cloud Integration; compatible BLE sensors, MQTT/RF receivers, confirmed leak clearing and selectable phone notifications |
-| Wyze and other cameras | Camera assignment, per-plant snapshots, tag/crop diagnostics and visual meter regions using configured camera transport and a compatible vision worker; see dependencies below |
-| Sonoff and Broadlink | Existing device connections, RF detector mapping, model-based mini-split profiles and guided IR learning |
-| Bluelab | USB receiver selection and automatic reconnection after setup; optional Edenic account connection |
-| Reservoirs | Custom nutrients and pumps in Settings; nutrient sliders, Veg/Flower presets, calibration and dosing controls behind a default-on dosing lock |
-| Diagnostics | Connection status and missing/stale data in a dedicated page |
+| Plant records | Individual plant IDs, clone relationships, growth stages and history, shared care events, photos, measurements, voice dictation in supported browsers and archiving without deleting records. |
+| Rooms and placement | Room/bed designer, assigned plants, equipment and sensor positions, drag/drop plant and light placement, and a rotatable 3D measured-room view. |
+| Phone room mapping | Photograph a flat surface, mark a measured rectangle and equipment positions, enter the missing third coordinate, review and apply. Phone drafts recover after reload; the source photo and applied positions join the room journal. |
+| Plant Sense and cameras | Scheduled eight-hour snapshots, immediate processing queue for manually added photos, tag-to-plant matching, per-plant crops, visual meter regions and reviewable journal proposals when camera transport and image service are configured. |
+| Readings and guidance | Linked Home Assistant and ESPHome sensors, charts and history, lux-to-DLI estimates with saved conversion, bed canopy surveys and stage-based DLI/CO₂/VPD comparisons. Temperature/humidity adjustment guidance uses fresh readings and the user's saved bounds. |
+| Lighting workflow | Driver/outlet assignment, watt and estimated intensity cards, driver minimum/maximum calibration, bring-online walkthrough, fixed-load allowances, service issues, position swaps and nine-point bed surveys. Available power meters and suitable light readings are required. |
+| AC Infinity | Native supported Bluetooth discovery, controller readings, saved profiles and supported controls/settings through Home Assistant Bluetooth or a proxy. |
+| Govee | API-key setup through the separate Govee Cloud Integration, available cloud gateway devices, compatible existing BLE entities and leak monitoring/clearing/notifications. Device model, reporting and an HA notification service affect availability. |
+| Bluelab | USB serial receiver selection, parsing, reconnect and Home Assistant sensor/entity links; optional Edenic connection. The receiver must be attached to the Home Assistant host and released by other serial software. |
+| Power and HVAC | Home Assistant power/outlet readings, eWeLink/SonoffLAN schedules where supported, Broadlink IR learning and supported model profiles. One-way IR commands cannot confirm the appliance state. |
+| Reservoirs and dosing | Custom pump/nutrient setup, calibration, recipes, amount sliders, Veg/Flower profiles, previews, unit display and manual/automatic dosing logic inspired by the BLE6 workflow. GrOverview does not need Node-RED for its own dosing engine. Dosing is locked off by default. |
+| Cloud and recovery | Optional Google Drive or personal OneDrive journal records, photos and sensor history, with local working cache, retries and recovery controls. Home Assistant still hosts the app, device credentials and connector. |
+| Diagnostics | Dedicated issue, stale/missing sensor, camera and connection views; device features depend on upstream integrations and hardware. |
 
-## Beta boundaries
+## Integration and beta limits
 
-- Physical hardware support depends on model, firmware, radio/USB availability and configuration. A detected device is not proof that every control is supported.
-- Govee cloud setup requires the [Govee Cloud Integration](https://github.com/lasswellt/govee-homeassistant) in Home Assistant. In GrOverview, open **Govee setup & devices → ⚙ Settings → Govee API key**. Supported leak events use the key alone; no Govee account password is requested. BLE sensors keep their existing connections. Battery data is shown only when a supported source supplies it; API-only leak detectors may not provide battery levels. Live alarm delivery still needs a separately chosen detector and notification setup.
-- Existing Home Assistant cameras can be linked. Wyze uses an additional transport service; the portable video setup is still being completed.
-- Plant Sense journal/sensor checks are included. Local image analysis needs a separately configured worker; its model/runtime is not bundled in this beta. Photo results are observations to review, not a confirmed diagnosis.
-- DLI from lux requires a configured conversion factor and is an estimate. Missing readings are not silently treated as zero.
-- Cloud storage uses a connected Google Drive or personal Microsoft OneDrive account and stores the shared installation journal. Google Drive requires Home Assistant OAuth setup; a backup add-on connection alone does not configure a GrOverview journal. Device configuration and credentials stay local. For a complete offline journal backup, download the cloud journal first through **Options → Journal storage**.
-- The dosing lock blocks commands through this add-on, including activation of configured pump switches. It does not disable separate Node-RED flows, HA automations, vendor apps or an older panel. Leave dosing off until pump calibration and commissioning are complete.
+- GrOverview runs inside Home Assistant OS through Supervisor ingress and its bundled Home Assistant connector. No HACS is required. Upgrading the app image still requires updating the connector and restarting Home Assistant.
+- Govee cloud devices require the separate [Govee Cloud Integration](https://github.com/lasswellt/govee-homeassistant); GrOverview uses its API-key setup and does not request a Govee account password. BLE, MQTT and RF sources are distinct routes. Battery data appears only when a source reports it.
+- Wyze camera transport and Plant Sense image analysis are not bundled. The camera schedule/journal workflows need a supported camera feed and, for visual analysis, an image-capable service. Local or cloud image findings are observations, not confirmed diagnoses.
+- DLI from lux is an estimate based on a selected conversion factor and photoperiod. A nine-point survey is only complete after nine valid measurements. The room model does not simulate airflow or diagnose mold/disease.
+- Power schedules and controls depend on the connected Home Assistant integration, supported device/model, online status and available entities. A device appearing in a list does not prove every command or reading works on its hardware.
+- The dosing lock blocks GrOverview pump commands; independent Home Assistant automations, old panels, vendor apps and separate Node-RED flows remain outside its control. Keep those disabled until commissioning is complete.
+- A cloud-connected journal is backed by that user's selected Google Drive or personal OneDrive library. Local device settings/credentials remain in Home Assistant. For a fully local backup, download all cloud history and photos first.
 
-## Tested
+## Validation evidence
 
-The current release passes 500 journal tests and 51 add-on tests (cloud cases overlap), including camera association, confirmed leak clearing, scheduled cloud sync and settings preservation through updates/rollback. API-key-only setup and reservoir unit conversions also have automated frontend checks. Live reservoir clicks and reload persistence were verified with dosing off; recorded limits, pump settings and recipes matched before and after. Published beta.1 → beta.2 → beta.3 updates were previously exercised through Home Assistant on an isolated PC: 35 journal events, 1,008 readings, 16 photo hashes, room/bed links, pump settings, Veg/Flower recipes and OneDrive preferences matched afterward. Those earlier live-update and recovery checks are historical evidence, not a new beta.5 Supervisor recovery test. These tests do not establish compatibility with every physical device. AMD64 and ARM64 images are provided.
+The beta.5 image's historical automated checks and isolated-PC update/recovery evidence are recorded below and in [release notes](growerview/CHANGELOG.md). They do not imply that beta.12 has been packaged, passed the publication workflow, or works with every physical device. Beta.12 remains a development snapshot until the multi-architecture image and public installer are published.
 
 ## Get help
 
