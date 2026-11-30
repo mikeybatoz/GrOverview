@@ -3,6 +3,7 @@
 - Add a phone-assisted room mapper to the 3D room model. Mark a measured flat surface in a photo, position equipment, enter the third coordinate, review, then apply. Drafts persist on the phone; applied photos and positions enter the room journal.
 - Add the measured 3D room model with plants, beds, equipment, sensor references, conditional climate trends, measurement gaps and canopy survey summaries. Unknown dimensions and airflow remain visibly unmeasured.
 - Add nine-point canopy light surveys by bed, light-driver cards, startup/calibration walkthrough, watt/intensity summaries, driver service states, fixed-load allowances, outlet association and drag/drop light-position swaps. Calibration uses available Home Assistant power readings and saved canopy lux/DLI measurements.
+- Keep saved nine-point bed maps visible from each GL outlet card alongside the room lighting layout; open an individual bed's saved map, history or live projection without losing its recorded points when the survey dialog closes.
 - Link plant placement to beds and room measurements; show stage-based DLI, CO₂ and VPD comparisons, sensor timestamps, and joint temperature/humidity adjustment guidance from saved bounds.
 - Expand Plant Sense camera scheduling, tag-based per-plant review, camera meter regions and journal proposals. Camera transport and image-capable assessment service still require setup.
 - Add Power readings and schedules using existing Home Assistant integrations, including SonoffLAN/eWeLink timers where supported. Read-only/unsupported timer types remain protected.
