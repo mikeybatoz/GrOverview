@@ -1,4 +1,4 @@
-# 0.21.2-beta.12 — prepared development build; not yet in the public installer
+# 0.21.2-beta.12 — published Home Assistant installer image
 
 - Add a phone-assisted room mapper to the 3D room model. Mark a measured flat surface in a photo, position equipment, enter the third coordinate, review, then apply. Drafts persist on the phone; applied photos and positions enter the room journal.
 - Add the measured 3D room model with plants, beds, equipment, sensor references, conditional climate trends, measurement gaps and canopy survey summaries. Unknown dimensions and airflow remain visibly unmeasured.
@@ -10,7 +10,9 @@
 - Keep shared journal, photos and sensor history on optional Google Drive or personal OneDrive with local working cache and unsent changes.
 - Retain custom reservoir pumps/nutrients, calibration, recipes, dosing controls and the locked-off default. The native Home Assistant dosing engine does not require Node-RED; separate automations/flows remain outside GrOverview's lock.
 
-# 0.21.2-beta.5 — latest public installer image
+Published from private source commit `45b894ec9bf44f08bd4ccd0b19751dbf867639ff`. The GitHub release workflow passed package verification, the Python and JavaScript checks, and ARM64/AMD64 image publication. An unauthenticated registry request confirmed both architecture manifests. Physical hardware compatibility still depends on Home Assistant integrations and device models; the release workflow does not test each user's equipment.
+
+# 0.21.2-beta.5
 
 - Add optional Google Drive journal storage alongside OneDrive, with account verification, upload progress and bounded local caches. Home Assistant still runs the app and retains device settings and credentials.
 - Schedule camera captures independently of AI processing, defaulting to eight-hour snapshots. Prioritize newly uploaded photos and retry deferred assessments when the configured vision worker is available.

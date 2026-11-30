@@ -4,7 +4,7 @@ GrOverview is a Home Assistant application for plant records, measured rooms, li
 
 ## Development capability snapshot
 
-The current source and owner's deployed build are **0.21.2-beta.12**. The public Home Assistant installer still serves **0.21.2-beta.5**, so features added after beta.5 are not available from that installer until the beta.12 image and public repository metadata are published.
+The current source, owner's deployed build and public Home Assistant installer are **0.21.2-beta.12**. The released image supports ARM64 and AMD64 Home Assistant OS installations.
 
 See [the feature guide](DOCS.md), [release changes](CHANGELOG.md), [public installer](https://github.com/mikeybatoz/GrOverview) and private [release status](../RELEASE-STATUS.md). Hardware features depend on the Home Assistant integration, adapter and model they use. Camera vision requires a configured image-capable service; photo observations do not establish a diagnosis.
 

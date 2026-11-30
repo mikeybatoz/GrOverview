@@ -10,7 +10,7 @@ Journal a plant once. Connect it to its room and planter. Keep photos, care even
 
 [Install GrOverview](https://my.home-assistant.io/redirect/supervisor_app/?app=572737a2_growerview&repository_url=https%3A%2F%2Fgithub.com%2Fmikeybatoz%2FGrOverview) · [Add the repository only](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmikeybatoz%2FGrOverview)
 
-**Experimental beta · 0.21.2-beta.5 · ARM64 and AMD64 · Home Assistant OS**
+**Experimental beta · 0.21.2-beta.12 · ARM64 and AMD64 · Home Assistant OS**
 
 This is the official installer and support repository. Application development is private. Prebuilt images are downloaded from GitHub Container Registry; Home Assistant does not compile the application on your Pi.
 
@@ -35,9 +35,9 @@ Installation needs Home Assistant OS with Supervisor, Core 2026.11 or newer, and
 
 Your existing journal, photos, sensor history, room/bed links, device settings, pump calibrations and saved recipes stay in place. Do not uninstall or create a new journal. App auto-updates still require the connector/restart step. Cloud journals retain their account/library; a fully offline backup requires downloading the cloud journal first. See [update and backup details](growerview/DOCS.md#updating-without-starting-over).
 
-## What the current development build can do
+## What GrOverview includes
 
-This feature summary describes the current beta.12 development build. The installer above still downloads beta.5; features added after beta.5 will become installable after their image is published.
+This feature summary describes the beta.12 image installed by the links above.
 
 | Area | Capabilities |
 | --- | --- |
@@ -68,7 +68,7 @@ This feature summary describes the current beta.12 development build. The instal
 
 ## Validation evidence
 
-The beta.5 image's historical automated checks and isolated-PC update/recovery evidence are recorded below and in [release notes](growerview/CHANGELOG.md). They do not imply that beta.12 has been packaged, passed the publication workflow, or works with every physical device. Beta.12 remains a development snapshot until the multi-architecture image and public installer are published.
+The beta.12 release workflow passed package verification, the Python and JavaScript release checks, and multi-architecture image publication. An unauthenticated registry request returned the beta.12 manifest with both ARM64 and AMD64 images. This validates the installer artifacts; it does not establish compatibility with every physical device. Earlier isolated-PC update/recovery evidence is recorded in the historical release notes below.
 
 ## Get help
 
